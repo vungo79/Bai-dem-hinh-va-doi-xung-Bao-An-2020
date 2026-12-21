@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Toán Tư Duy IKMC Lớp 1 — Bé Ngô Bảo An (2020)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style core tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects (tinted shadows, no grey/black shadows) */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(23 115 69 / 0.22);
+      --shadow-sunny: 0 4px 16px rgb(217 106 0 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 3. Shared design foundation tokens */
+      --positive: #177345;
+      --on-positive: #ffffff;
+      --positive-container: #d8f5e5;
+      --warning: #a85000;
+      --warning-container: #fff0d6;
+      --error-container: #fde4e4;
+      --sky-container: #dff5fe;
+      --grape-container: #efe5fa;
+      --pink-soft: #fde7f5;
+      --sunny: #f5b800;
+      --sunny-container: #fff6cc;
+      --block-pink-rim: #96145f;
+      --block-grape-rim: #5a3782;
+      --block-sky-rim: #006f99;
+      --block-sunny-rim: #b87a00;
+      --block-green-rim: #0f5432;
+
+      --focus: #c2207f;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Pills & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .badge-grape {
+      background-color: var(--grape-container);
+      color: var(--secondary);
+    }
+    .badge-sky {
+      background-color: var(--sky-container);
+      color: var(--on-surface);
+    }
+    .badge-positive {
+      background-color: var(--positive-container);
+      color: var(--positive);
+    }
+    .badge-sunny {
+      background-color: var(--sunny-container);
+      color: var(--warning);
+    }
+
+    /* Tactile 3D-feel Sticker Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: var(--body-size);
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97) translateY(2px);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 4px 0 var(--block-pink-rim), var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 5px 0 var(--block-pink-rim), var(--shadow-pink-deep);
+    }
+    .btn-primary:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--block-pink-rim), var(--shadow-pink);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: 0 4px 0 var(--block-grape-rim), var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: 0 5px 0 var(--block-grape-rim), var(--shadow-grape-deep);
+    }
+
+    .btn-positive {
+      background-color: var(--positive);
+      color: var(--on-positive);
+      box-shadow: 0 4px 0 var(--block-green-rim), var(--shadow-positive);
+    }
+
+    .btn-soft {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: 0 3px 0 var(--outline-variant), var(--shadow-grape);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-quiet {
+      background-color: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: none;
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background-color: var(--pink-soft);
+    }
+
+    /* Cards (Sticker floating white panels with tinted shadows) */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+    .card-sunny { box-shadow: var(--shadow-sunny); }
+    .card-positive { box-shadow: var(--shadow-positive); }
+
+    /* Hero Banner */
+    .hero-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-xs);
+    }
+    .hero-mascot-stage {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-sky);
+    }
+    .speech-bubble {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Live Scoreboard Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .stat-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .stat-card:nth-child(1) { box-shadow: var(--shadow-pink); }
+    .stat-card:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .stat-card:nth-child(3) { box-shadow: var(--shadow-grape); }
+    .stat-card:nth-child(4) { box-shadow: var(--shadow-sunny); }
+
+    .stat-value {
+      font-weight: 900;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .stat-value-pink { color: var(--primary); }
+    .stat-value-grape { color: var(--secondary); }
+    .stat-value-positive { color: var(--positive); }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    /* Section Header Bar */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* Warm-up Interactive Labs */
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .lab-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-stage {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 230px;
+      position: relative;
+      overflow: hidden;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .chip:hover {
+      transform: var(--pop-scale);
+      border-color: var(--secondary);
+    }
+    .chip.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .chip.is-active-grape {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .lab-feedback {
+      background-color: var(--sky-container);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Symmetry flip animation inside SVG/HTML */
+    .mirror-flip-group {
+      transform-box: view-box;
+      transform-origin: 140px 100px;
+      transition: transform var(--dur-long) var(--ease-bounce);
+    }
+    .mirror-flip-group.is-folded {
+      transform: scaleX(-1);
+    }
+    .mirror-flip-horiz {
+      transform-box: view-box;
+      transform-origin: 140px 100px;
+      transition: transform var(--dur-long) var(--ease-bounce);
+    }
+    .mirror-flip-horiz.is-folded {
+      transform: scaleY(-1);
+    }
+    .mirror-flip-from-left {
+      transform-box: fill-box;
+      transform-origin: 150px 100px;
+      transition: transform var(--dur-long) var(--ease-bounce), opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Quiz Navigation & Filter Pills */
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background-color: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: var(--rounded-full);
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn:hover { color: var(--on-surface); }
+    .seg-btn.is-active {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .q-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .q-dot {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .q-dot:hover { transform: var(--pop-scale); }
+    .q-dot.is-current {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+      transform: var(--pop-scale);
+    }
+    .q-dot.is-correct {
+      background-color: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-positive);
+    }
+    .q-dot.is-wrong {
+      background-color: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .q-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .q-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .q-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .q-card.is-hidden { display: none; }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    @container (max-width: 640px) {
+      .q-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .q-figure-box {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+    .q-figure-box svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      display: block;
+    }
+
+    .q-prompt-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .q-text {
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    @container (max-width: 420px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .option-btn.has-visual {
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--space-sm);
+      min-height: 108px;
+    }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .option-btn.is-correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-positive);
+    }
+    .option-btn.is-correct .option-letter {
+      background-color: var(--positive);
+      color: var(--on-positive);
+    }
+    .option-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .option-btn.is-wrong .option-letter {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .option-btn.is-dimmed {
+      opacity: 0.65;
+    }
+
+    /* Visual Explanation Drawer (appears right inside the card when answered) */
+    .explain-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-sm);
+      animation: popIn var(--dur-short) var(--ease-bounce);
+    }
+    .explain-box.is-visible {
+      display: flex;
+    }
+    .explain-box.is-win {
+      background-color: var(--positive-container);
+    }
+    .explain-box.is-retry {
+      background-color: var(--sunny-container);
+    }
+    .explain-title {
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .explain-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .mini-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--secondary);
+      background-color: var(--surface-container-low);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .mini-chip:hover { transform: var(--pop-scale); }
+    .mini-chip.is-active {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Badges Section */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .badge-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+      opacity: 0.62;
+      filter: grayscale(0.75);
+      transition: transform var(--dur-long) var(--ease-bounce),
+                  opacity var(--dur-short) var(--ease-out),
+                  filter var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .badge-card.is-unlocked {
+      opacity: 1;
+      filter: none;
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .badge-icon-wrap {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge-card.is-unlocked .badge-icon-wrap {
+      background-color: var(--sunny-container);
+      box-shadow: var(--shadow-sunny);
+    }
+
+    /* Report & Email Panel */
+    .report-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .report-preview {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.92rem;
+      white-space: pre-line;
+      color: var(--on-surface);
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .inline-status {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--positive);
+      min-height: 1.4em;
+    }
+    .inline-status.is-warn { color: var(--warning); }
+
+    /* SVG interactive polygon highlight transition */
+    .svg-piece {
+      transition: fill var(--dur-short) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out),
+                  stroke-width var(--dur-short) var(--ease-out);
+    }
+    .svg-piece.is-lit {
+      fill: var(--primary-container) !important;
+      stroke: var(--primary) !important;
+      stroke-width: 4 !important;
+    }
+    .svg-piece.is-lit-sky {
+      fill: var(--sky-container) !important;
+      stroke: var(--tertiary) !important;
+      stroke-width: 4 !important;
+    }
+    .svg-piece.is-dim {
+      opacity: 0.4;
+    }
+
+    /* Confetti burst container (no loops, one-shot celebration) */
+    .confetti-banner {
+      display: none;
+      background-color: var(--sunny-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-sunny);
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+    .confetti-banner.is-visible {
+      display: flex;
+    }
+
+    .footer-note {
+      text-align: left;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding-bottom: var(--space-lg);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 860px) {
+      .hero-panel,
+      .labs-grid,
+      .report-panel {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-panel,
+      .report-panel,
+      .q-card {
+        padding: var(--space-md);
+      }
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header class="hero-panel">
+      <div class="hero-copy">
+        <div class="hero-pills">
+          <span class="badge">Bé Ngô Bảo An · Sinh năm 2020</span>
+          <span class="badge badge-grape">IKMC Lớp 1 · Bài 5 &amp; Bài 8</span>
+        </div>
+        <h1 class="display">Phiêu lưu Toán học: <em>Đếm hình</em> &amp; Đối xứng</h1>
+        <p>Chào Bảo An! Cùng bạn <strong>Thỏ Bông</strong> và bạn <strong>Bướm Xinh</strong> khám phá cách đánh số để đếm hình siêu chuẩn và thử tài gấp hình qua gương thần đối xứng nhé.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" onclick="scrollToSection('section-quiz')">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span>Bắt đầu làm bài ngay</span>
+          </button>
+          <button type="button" id="sound-toggle-btn" class="btn btn-soft" onclick="toggleSound()">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span id="sound-label">Âm thanh: Bật</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-mascot-stage">
+        <!-- Cute 3D-feel Toy Block Mascot SVG -->
+        <svg viewBox="0 0 280 175" width="260" height="162" aria-hidden="true">
+          <!-- Toy 3D blocks in background -->
+          <g>
+            <!-- Pink 3D Cube Block -->
+            <polygon points="22,126 52,110 82,126 52,142" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="22,126 52,142 52,166 22,150" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="82,126 52,142 52,166 82,150" fill="var(--block-pink-rim)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Sky 3D Triangle Block -->
+            <polygon points="226,104 258,158 194,158" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="226,104 258,158 268,148 236,96" fill="var(--block-sky-rim)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+          </g>
+          <!-- Bunny Mascot (Thỏ Bông) -->
+          <g>
+            <!-- Ears -->
+            <ellipse cx="114" cy="40" rx="13" ry="30" transform="rotate(-10 114 40)" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3"/>
+            <ellipse cx="114" cy="42" rx="6" ry="18" transform="rotate(-10 114 42)" fill="var(--primary-container)"/>
+            <ellipse cx="152" cy="40" rx="13" ry="30" transform="rotate(10 152 40)" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3"/>
+            <ellipse cx="152" cy="42" rx="6" ry="18" transform="rotate(10 152 42)" fill="var(--primary-container)"/>
+            <!-- Body -->
+            <rect x="96" y="106" width="74" height="54" rx="26" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="3"/>
+            <circle cx="133" cy="134" r="14" fill="var(--sunny-container)"/>
+            <text x="133" y="139" text-anchor="middle" font-weight="900" font-size="14" fill="var(--primary)">123</text>
+            <!-- Head -->
+            <ellipse cx="133" cy="84" rx="38" ry="31" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3"/>
+            <!-- Cheeks -->
+            <circle cx="109" cy="92" r="6" fill="var(--primary-container)"/>
+            <circle cx="157" cy="92" r="6" fill="var(--primary-container)"/>
+            <!-- Eyes & Smile -->
+            <circle cx="119" cy="80" r="4.5" fill="var(--on-surface)"/>
+            <circle cx="147" cy="80" r="4.5" fill="var(--on-surface)"/>
+            <circle cx="120.5" cy="78.5" r="1.5" fill="var(--surface-container-low)"/>
+            <circle cx="148.5" cy="78.5" r="1.5" fill="var(--surface-container-low)"/>
+            <ellipse cx="133" cy="88" rx="4" ry="3" fill="var(--primary)"/>
+            <path d="M126 94 Q133 101 140 94" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <!-- Butterfly Friend (Bướm Xinh) -->
+          <g transform="translate(188, 30)">
+            <ellipse cx="14" cy="22" rx="14" ry="11" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <ellipse cx="42" cy="22" rx="14" ry="11" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <ellipse cx="16" cy="37" rx="10" ry="8" fill="var(--sunny)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <ellipse cx="40" cy="37" rx="10" ry="8" fill="var(--sunny)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <rect x="25" y="14" width="6" height="32" rx="3" fill="var(--on-surface)"/>
+            <line x1="28" y1="6" x2="28" y2="54" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 3"/>
+          </g>
+        </svg>
+        <div id="mascot-speech" class="speech-bubble">
+          Thỏ Bông: "Chào Bảo An! Chạm vào các mảnh ghép để khám phá nhé!"
+        </div>
+      </div>
+    </header>
+
+    <!-- LIVE SCOREBOARD -->
+    <section aria-label="Bảng điểm của bé">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="kicker">Điểm của Bảo An</span>
+          <div id="stat-score" class="stat-value stat-value-pink">0 / 10</div>
+          <span class="badge badge-sunny" id="stat-stars-text">Hãy thử sức nào!</span>
+        </div>
+        <div class="stat-card">
+          <span class="kicker">Tiến độ hoàn thành</span>
+          <div id="stat-progress-text" class="stat-value">0 / 10 câu</div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="stat-progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="kicker">Huy hiệu mở khóa</span>
+          <div id="stat-badges" class="stat-value stat-value-grape">0 / 4</div>
+          <span id="stat-next-badge" class="badge badge-grape">Đếm hình &amp; Đối xứng</span>
+        </div>
+        <div class="stat-card">
+          <span class="kicker">Kỷ lục cao nhất</span>
+          <div id="stat-best" class="stat-value stat-value-positive">0 / 10</div>
+          <span id="stat-attempts" class="badge badge-sky">Lần làm: 1</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CELEBRATION BANNER (shown when all 10 answered) -->
+    <section id="celebration-banner" class="confetti-banner" aria-live="polite">
+      <div style="display:flex; flex-direction:column; gap: var(--space-xs);">
+        <span class="kicker">Hoàn thành xuất sắc!</span>
+        <strong id="celebration-title" class="subhead">Tuyệt vời quá Bảo An ơi! Bé đã làm xong cả 10 câu hỏi!</strong>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="scrollToSection('section-report')">
+        <i data-lucide="send" aria-hidden="true"></i>
+        <span>Xem phiếu điểm &amp; Gửi email</span>
+      </button>
+    </section>
+
+    <!-- INTERACTIVE WARM-UP LABS -->
+    <section aria-labelledby="labs-heading">
+      <div class="section-head" style="margin-bottom: var(--space-md);">
+        <div>
+          <span class="kicker">Trạm khởi động trực quan</span>
+          <h2 id="labs-heading" class="section-title">Thử nghiệm bí kíp IKMC trước khi thi</h2>
+        </div>
+        <span class="badge badge-sky">Chạm để tương tác ngay</span>
+      </div>
+
+      <div class="labs-grid">
+        <!-- LAB 1: Triangle Counting Explorer (Lesson 8 Q12 exact geometry) -->
+        <article class="card lab-card">
+          <div>
+            <span class="badge" style="margin-bottom: var(--space-xs);">Bài 8 · Đếm hình tam giác</span>
+            <h3 class="subhead">Bí kíp đánh số 1, 2, 3, 4 của Thỏ Bông</h3>
+            <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">Bấm vào từng nút bên dưới để xem 4 mảnh nhỏ ghép được thành <strong>8 hình tam giác</strong> như thế nào nhé!</p>
+          </div>
+
+          <div class="lab-stage">
+            <svg viewBox="0 0 300 200" width="290" height="193" aria-label="Hình tam giác chia thành 4 mảnh đánh số 1, 2, 3, 4">
+              <!-- Piece 2 (top-left AEB) -->
+              <polygon id="lab1-p2" class="svg-piece" points="150,20 26,180 150,112" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Piece 3 (top-right AEC) -->
+              <polygon id="lab1-p3" class="svg-piece" points="150,20 150,112 274,180" fill="var(--grape-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Piece 1 (bottom-left BED) -->
+              <polygon id="lab1-p1" class="svg-piece" points="26,180 150,112 150,180" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Piece 4 (bottom-right CED) -->
+              <polygon id="lab1-p4" class="svg-piece" points="150,180 150,112 274,180" fill="var(--pink-soft)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+
+              <!-- Labels 1, 2, 3, 4 -->
+              <circle cx="114" cy="157" r="13" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="114" y="162" text-anchor="middle" font-weight="900" font-size="14" fill="var(--on-surface)">1</text>
+
+              <circle cx="105" cy="100" r="13" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="105" y="105" text-anchor="middle" font-weight="900" font-size="14" fill="var(--on-surface)">2</text>
+
+              <circle cx="195" cy="100" r="13" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="195" y="105" text-anchor="middle" font-weight="900" font-size="14" fill="var(--on-surface)">3</text>
+
+              <circle cx="186" cy="157" r="13" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="186" y="162" text-anchor="middle" font-weight="900" font-size="14" fill="var(--on-surface)">4</text>
+            </svg>
+          </div>
+
+          <div class="chip-row" role="group" aria-label="Chọn nhóm tam giác để tô màu">
+            <button type="button" class="chip is-active" onclick="highlightLab1('all', this)">Tất cả 8 hình</button>
+            <button type="button" class="chip" onclick="highlightLab1('1', this)">Mảnh 1</button>
+            <button type="button" class="chip" onclick="highlightLab1('2', this)">Mảnh 2</button>
+            <button type="button" class="chip" onclick="highlightLab1('3', this)">Mảnh 3</button>
+            <button type="button" class="chip" onclick="highlightLab1('4', this)">Mảnh 4</button>
+            <button type="button" class="chip" onclick="highlightLab1('12', this)">Ghép 1+2</button>
+            <button type="button" class="chip" onclick="highlightLab1('14', this)">Ghép 1+4</button>
+            <button type="button" class="chip" onclick="highlightLab1('34', this)">Ghép 3+4</button>
+            <button type="button" class="chip" onclick="highlightLab1('1234', this)">Cả 1+2+3+4</button>
+          </div>
+
+          <div id="lab1-feedback" class="lab-feedback">
+            Quy tắc: 4 tam giác 1 phần + 3 tam giác 2 phần (1+2, 1+4, 3+4) + 1 tam giác 4 phần = <strong>8 tam giác</strong>!
+          </div>
+        </article>
+
+        <!-- LAB 2: Symmetry Mirror Explorer (Lesson 5) -->
+        <article class="card card-sky lab-card">
+          <div>
+            <span class="badge badge-grape" style="margin-bottom: var(--space-xs);">Bài 5 · Trục đối xứng</span>
+            <h3 class="subhead">Gương thần của Bướm Xinh</h3>
+            <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">Chọn hình rồi bấm <strong>Gấp qua trục!</strong> để xem hai nửa có <strong>chồng khít</strong> lên nhau không nhé.</p>
+          </div>
+
+          <div class="chip-row" role="group" aria-label="Chọn hình thử nghiệm đối xứng">
+            <button type="button" class="chip is-active-grape" onclick="selectLab2Shape('butterfly', this)">Con bướm</button>
+            <button type="button" class="chip" onclick="selectLab2Shape('letterA', this)">Chữ A</button>
+            <button type="button" class="chip" onclick="selectLab2Shape('letterH', this)">Chữ H</button>
+            <button type="button" class="chip" onclick="selectLab2Shape('rect', this)">Hình chữ nhật</button>
+            <button type="button" class="chip" onclick="selectLab2Shape('letterF', this)">Chữ F</button>
+          </div>
+
+          <div class="lab-stage" id="lab2-stage">
+            <!-- Dynamically rendered symmetry playground SVG -->
+          </div>
+
+          <div class="chip-row" style="justify-content: space-between; align-items: center;">
+            <button type="button" class="btn btn-secondary" onclick="toggleLab2Fold()">
+              <i data-lucide="flip-horizontal" aria-hidden="true"></i>
+              <span id="lab2-fold-label">Gấp qua trục ngay!</span>
+            </button>
+            <button type="button" id="lab2-axis-btn" class="btn btn-soft" onclick="toggleLab2Axis()">
+              <span>Đổi trục: Dọc</span>
+            </button>
+          </div>
+
+          <div id="lab2-feedback" class="lab-feedback">
+            Con bướm có <strong>1 trục đối xứng dọc</strong> ở chính giữa: khi gấp lại, hai cánh chồng khít lên nhau!
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MAIN PRACTICE QUIZ SECTION -->
+    <section id="section-quiz" aria-labelledby="quiz-heading">
+      <div class="section-head" style="margin-bottom: var(--space-md);">
+        <div>
+          <span class="kicker">Thử thách 10 câu hỏi IKMC Lớp 1</span>
+          <h2 id="quiz-heading" class="section-title">Bài tập thực hành của bé Bảo An</h2>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">
+          <button type="button" id="retry-wrong-btn" class="btn btn-soft" onclick="retryWrongQuestions()" disabled>
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Làm lại câu sai</span>
+          </button>
+          <button type="button" id="reset-all-btn" class="btn btn-quiet" onclick="resetAllQuiz(this)">
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+            <span>Làm lại toàn bộ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card card-grape" style="margin-bottom: var(--space-lg);">
+        <div class="quiz-toolbar">
+          <div class="segmented" role="group" aria-label="Lọc theo chủ đề">
+            <button type="button" class="seg-btn is-active" onclick="setTopicFilter('all', this)">Tất cả (10)</button>
+            <button type="button" class="seg-btn" onclick="setTopicFilter('counting', this)">Đếm hình (1–5)</button>
+            <button type="button" class="seg-btn" onclick="setTopicFilter('symmetry', this)">Đối xứng (6–10)</button>
+          </div>
+          <div id="q-dots-nav" class="q-dots" aria-label="Đi nhanh đến câu hỏi"></div>
+        </div>
+      </div>
+
+      <div id="questions-container" class="questions-list">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- BADGES & TROPHY SHELF -->
+    <section aria-labelledby="badges-heading">
+      <div class="section-head" style="margin-bottom: var(--space-md);">
+        <div>
+          <span class="kicker">Bộ sưu tập huy hiệu</span>
+          <h2 id="badges-heading" class="section-title">Phần thưởng dành cho bé Bảo An</h2>
+        </div>
+        <span class="badge badge-positive" id="badges-summary-pill">Mở khóa: 0 / 4 huy hiệu</span>
+      </div>
+
+      <div id="badges-grid" class="badges-grid">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- PARENT REPORT & EMAIL SECTION -->
+    <section id="section-report" aria-labelledby="report-heading">
+      <div class="report-panel">
+        <div style="display:flex; flex-direction:column; gap: var(--space-md);">
+          <div>
+            <span class="kicker">Báo cáo học tập gửi phụ huynh</span>
+            <h2 id="report-heading" class="section-title" style="margin-top: var(--space-xs);">Gửi kết quả về email gia đình</h2>
+            <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">
+              Khi Bảo An hoàn thành bài tập, bố mẹ có thể bấm nút bên dưới để mở ngay thư gửi kết quả về <strong>vungo79@gmail.com</strong>, hoặc sao chép / tải về phiếu điểm chi tiết.
+            </p>
+          </div>
+
+          <div class="report-actions">
+            <a id="email-report-link" class="btn btn-primary" href="mailto:vungo79@gmail.com">
+              <i data-lucide="mail" aria-hidden="true"></i>
+              <span>Gửi kết quả về vungo79@gmail.com</span>
+            </a>
+            <button type="button" class="btn btn-secondary" onclick="copyReportText()">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              <span>Sao chép phiếu điểm</span>
+            </button>
+            <button type="button" class="btn btn-soft" onclick="downloadReportFile()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>Tải phiếu điểm (.txt)</span>
+            </button>
+          </div>
+          <div id="report-status" class="inline-status" aria-live="polite"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap: var(--space-xs);">
+          <span class="kicker">Xem trước nội dung email</span>
+          <div id="report-preview" class="report-preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Nội dung biên soạn theo giáo trình IKMC Lớp 1 (Bài 5: Biến hình &amp; Đối xứng; Bài 8: Đếm hình Phần 1; Bài 11 &amp; Ôn tập hình học trực quan). Thiết kế riêng cho bé Ngô Bảo An (2020).
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       STATE & CURRICULUM DATA (All strings in backtick literals)
+       ============================================================ */
+    const PARENT_EMAIL = `vungo79@gmail.com`;
+    const STUDENT_NAME = `Ngô Bảo An (2020)`;
+
+    const QUESTIONS = [
+      {
+        id: `q1`,
+        num: 1,
+        topic: `counting`,
+        topicLabel: `Đếm tam giác · Bài 8`,
+        prompt: `Bạn Thỏ Bông vẽ một hình tam giác lớn rồi kẻ 2 đường thẳng từ đỉnh trên xuống cạnh đáy như hình bên. Hỏi có tất cả bao nhiêu hình tam giác?`,
+        options: [
+          { key: `A`, label: `3 hình tam giác` },
+          { key: `B`, label: `5 hình tam giác` },
+          { key: `C`, label: `6 hình tam giác` },
+          { key: `D`, label: `4 hình tam giác` }
+        ],
+        correct: `C`,
+        explainSummary: `Đánh số 3 mảnh từ trái sang phải là 1, 2, 3. Ta có: 3 tam giác 1 phần (1, 2, 3) + 2 tam giác 2 phần (1+2, 2+3) + 1 tam giác 3 phần (1+2+3) = 6 hình tam giác!`,
+        interactiveChips: [
+          { id: `p1`, label: `Mảnh 1`, pieces: [`1`] },
+          { id: `p2`, label: `Mảnh 2`, pieces: [`2`] },
+          { id: `p3`, label: `Mảnh 3`, pieces: [`3`] },
+          { id: `p12`, label: `Ghép 1+2`, pieces: [`1`, `2`] },
+          { id: `p23`, label: `Ghép 2+3`, pieces: [`2`, `3`] },
+          { id: `p123`, label: `Cả 1+2+3`, pieces: [`1`, `2`, `3`] }
+        ]
+      },
+      {
+        id: `q2`,
+        num: 2,
+        topic: `counting`,
+        topicLabel: `Đếm tam giác · Bài 8 (Nâng cao)`,
+        prompt: `Hình ngôi lều của bạn Gấu có 4 mảnh ghép nhỏ đánh số 1, 2, 3, 4. Hỏi có tất cả bao nhiêu hình tam giác trong hình?`,
+        options: [
+          { key: `A`, label: `4 hình tam giác` },
+          { key: `B`, label: `6 hình tam giác` },
+          { key: `C`, label: `7 hình tam giác` },
+          { key: `D`, label: `8 hình tam giác` }
+        ],
+        correct: `D`,
+        explainSummary: `Áp dụng công thức Bài 8: 4 tam giác 1 phần (1, 2, 3, 4) + 3 tam giác 2 phần (1+2, 1+4, 3+4) + 1 tam giác 4 phần (1+2+3+4) = 8 hình tam giác!`,
+        interactiveChips: [
+          { id: `1`, label: `1 phần: 1`, pieces: [`1`] },
+          { id: `2`, label: `1 phần: 2`, pieces: [`2`] },
+          { id: `3`, label: `1 phần: 3`, pieces: [`3`] },
+          { id: `4`, label: `1 phần: 4`, pieces: [`4`] },
+          { id: `12`, label: `2 phần: 1+2`, pieces: [`1`, `2`] },
+          { id: `14`, label: `2 phần: 1+4`, pieces: [`1`, `4`] },
+          { id: `34`, label: `2 phần: 3+4`, pieces: [`3`, `4`] },
+          { id: `1234`, label: `4 phần: Cả hình`, pieces: [`1`, `2`, `3`, `4`] }
+        ]
+      },
+      {
+        id: `q3`,
+        num: 3,
+        topic: `counting`,
+        topicLabel: `Đếm khối tam giác · Bài 11`,
+        prompt: `Bé Bảo An dùng các miếng ghép tam giác nhỏ giống nhau để xếp thành kim tự tháp 3 tầng như hình vẽ. Hỏi cần tất cả bao nhiêu miếng tam giác nhỏ?`,
+        options: [
+          { key: `A`, label: `6 miếng nhỏ` },
+          { key: `B`, label: `8 miếng nhỏ` },
+          { key: `C`, label: `9 miếng nhỏ` },
+          { key: `D`, label: `10 miếng nhỏ` }
+        ],
+        correct: `C`,
+        explainSummary: `Đếm theo từng tầng từ trên xuống dưới: Tầng 1 có 1 miếng, Tầng 2 có 3 miếng, Tầng 3 có 5 miếng. Tổng là 1 + 3 + 5 = 9 miếng tam giác nhỏ!`,
+        interactiveChips: [
+          { id: `r1`, label: `Tầng 1 (1)`, pieces: [`r1`] },
+          { id: `r2`, label: `Tầng 2 (3)`, pieces: [`r2`] },
+          { id: `r3`, label: `Tầng 3 (5)`, pieces: [`r3`] },
+          { id: `all`, label: `Cả 3 tầng (9)`, pieces: [`r1`, `r2`, `r3`] }
+        ]
+      },
+      {
+        id: `q4`,
+        num: 4,
+        topic: `counting`,
+        topicLabel: `Đếm hình vuông logic`,
+        prompt: `Cửa sổ nhà Thỏ Bông được ghép từ 4 ô vuông nhỏ (2 hàng, 2 cột). Hỏi bé nhìn thấy tất cả bao nhiêu hình vuông trong hình bên?`,
+        options: [
+          { key: `A`, label: `4 hình vuông` },
+          { key: `B`, label: `5 hình vuông` },
+          { key: `C`, label: `6 hình vuông` },
+          { key: `D`, label: `8 hình vuông` }
+        ],
+        correct: `B`,
+        explainSummary: `Có 4 ô vuông nhỏ bên trong (ô 1, 2, 3, 4) và đừng quên 1 hình vuông LỚN bao cả 4 ô lại! Vậy tổng cộng là 4 + 1 = 5 hình vuông.`,
+        interactiveChips: [
+          { id: `s1`, label: `Ô 1`, pieces: [`1`] },
+          { id: `s2`, label: `Ô 2`, pieces: [`2`] },
+          { id: `s3`, label: `Ô 3`, pieces: [`3`] },
+          { id: `s4`, label: `Ô 4`, pieces: [`4`] },
+          { id: `sall`, label: `Ô lớn (1+2+3+4)`, pieces: [`1`, `2`, `3`, `4`] }
+        ]
+      },
+      {
+        id: `q5`,
+        num: 5,
+        topic: `counting`,
+        topicLabel: `Đếm tam giác trong hình vuông · Bài 8`,
+        prompt: `Chiếc diều hình vuông được trang trí bằng 2 đường chéo cắt nhau ở giữa. Hỏi trên chiếc diều có tất cả bao nhiêu hình tam giác?`,
+        options: [
+          { key: `A`, label: `4 hình tam giác` },
+          { key: `B`, label: `6 hình tam giác` },
+          { key: `C`, label: `8 hình tam giác` },
+          { key: `D`, label: `9 hình tam giác` }
+        ],
+        correct: `C`,
+        explainSummary: `Có 4 tam giác nhỏ (1, 2, 3, 4) và 4 tam giác lớn ghép đôi (1+2, 2+3, 3+4, 4+1). Tổng cộng là 4 + 4 = 8 hình tam giác!`,
+        interactiveChips: [
+          { id: `small`, label: `4 mảnh nhỏ`, pieces: [`1`, `2`, `3`, `4`] },
+          { id: `d12`, label: `Ghép 1+2`, pieces: [`1`, `2`] },
+          { id: `d23`, label: `Ghép 2+3`, pieces: [`2`, `3`] },
+          { id: `d34`, label: `Ghép 3+4`, pieces: [`3`, `4`] },
+          { id: `d41`, label: `Ghép 4+1`, pieces: [`4`, `1`] }
+        ]
+      },
+      {
+        id: `q6`,
+        num: 6,
+        topic: `symmetry`,
+        topicLabel: `Trục đối xứng · Bài 5`,
+        prompt: `Đường nét đứt nào dưới đây là TRỤC ĐỐI XỨNG đúng (khi gấp theo đường nét đứt thì hai nửa chồng khít lên nhau)?`,
+        options: [
+          { key: `A`, label: `Trái tim chia ngang`, visual: `heart_wrong` },
+          { key: `B`, label: `Con bướm chia dọc`, visual: `butterfly_ok` },
+          { key: `C`, label: `Chữ F chia dọc`, visual: `letterF_wrong` },
+          { key: `D`, label: `Tam giác lệch`, visual: `skew_wrong` }
+        ],
+        correct: `B`,
+        explainSummary: `Con bướm có 2 cánh trái và phải giống hệt nhau qua đường thẳng đứng ở giữa. Khi gấp lại, hai cánh chồng khít lên nhau!`,
+        foldDemo: `q6-butterfly`
+      },
+      {
+        id: `q7`,
+        num: 7,
+        topic: `symmetry`,
+        topicLabel: `Chữ cái đối xứng · Bài 5`,
+        prompt: `Trong 4 chữ cái in hoa sau đây, chữ cái nào CÓ trục đối xứng (chia đôi ra và gấp lại được)?`,
+        options: [
+          { key: `A`, label: `Chữ F` },
+          { key: `B`, label: `Chữ N` },
+          { key: `C`, label: `Chữ M` },
+          { key: `D`, label: `Chữ Z` }
+        ],
+        correct: `C`,
+        explainSummary: `Chữ M có 1 trục đối xứng dọc chia đôi chữ ở chính giữa! Các chữ F, N, Z khi gấp dọc hay gấp ngang đều bị lệch, không chồng khít.`,
+        foldDemo: `q7-letterM`
+      },
+      {
+        id: `q8`,
+        num: 8,
+        topic: `symmetry`,
+        topicLabel: `Hai trục đối xứng · Bài 5`,
+        prompt: `Chữ cái nào dưới đây có CẢ HAI trục đối xứng: vừa gấp dọc chồng khít, vừa gấp ngang chồng khít?`,
+        options: [
+          { key: `A`, label: `Chữ A` },
+          { key: `B`, label: `Chữ B` },
+          { key: `C`, label: `Chữ H` },
+          { key: `D`, label: `Chữ T` }
+        ],
+        correct: `C`,
+        explainSummary: `Trong bảng chữ cái, chỉ có 4 chữ H, I, O, X có cả hai trục đối xứng dọc và ngang! Chữ A và T chỉ có trục dọc; chữ B chỉ có trục ngang.`,
+        interactiveChips: [
+          { id: `v`, label: `Xem trục dọc`, pieces: [`v`] },
+          { id: `h`, label: `Xem trục ngang`, pieces: [`h`] },
+          { id: `both`, label: `Cả 2 trục`, pieces: [`v`, `h`] }
+        ]
+      },
+      {
+        id: `q9`,
+        num: 9,
+        topic: `symmetry`,
+        topicLabel: `Số trục đối xứng · Bài 5`,
+        prompt: `Tấm thiệp hình chữ nhật (chiều dài hơn chiều rộng) có tất cả bao nhiêu trục đối xứng?`,
+        options: [
+          { key: `A`, label: `1 trục đối xứng` },
+          { key: `B`, label: `2 trục đối xứng` },
+          { key: `C`, label: `4 trục đối xứng` },
+          { key: `D`, label: `Không có trục nào` }
+        ],
+        correct: `B`,
+        explainSummary: `Hình chữ nhật có đúng 2 trục đối xứng: 1 trục dọc ở giữa và 1 trục ngang ở giữa. Nếu gấp theo đường chéo thì hai góc sẽ bị lệch nhau!`,
+        interactiveChips: [
+          { id: `rv`, label: `Trục dọc (Đúng)`, pieces: [`v`] },
+          { id: `rh`, label: `Trục ngang (Đúng)`, pieces: [`h`] },
+          { id: `rboth`, label: `Cả 2 trục đúng`, pieces: [`v`, `h`] },
+          { id: `rdiag`, label: `Đường chéo (Bị lệch!)`, pieces: [`diag`] }
+        ]
+      },
+      {
+        id: `q10`,
+        num: 10,
+        topic: `symmetry`,
+        topicLabel: `Soi gương đối xứng · Bài 5`,
+        prompt: `Khi đặt lá cờ hình chữ L bên trái trước chiếc gương thần (đường nét đứt), hình ảnh phản chiếu ĐÚNG ở bên phải là hình nào?`,
+        options: [
+          { key: `A`, label: `Hình A`, visual: `mirror_same` },
+          { key: `B`, label: `Hình B`, visual: `mirror_ok` },
+          { key: `C`, label: `Hình C`, visual: `mirror_upsidedown` },
+          { key: `D`, label: `Hình D`, visual: `mirror_rotated` }
+        ],
+        correct: `B`,
+        explainSummary: `Hình đối xứng qua gương đứng phải lật ngược trái-phải: chân chữ L và chấm sao vàng quay hướng về phía mặt gương giống hệt nhau!`,
+        foldDemo: `q10-mirror`
+      }
+    ];
+
+    const BADGES = [
+      {
+        id: `triangle_detective`,
+        title: `Thám Tử Tam Giác`,
+        desc: `Đạt ít nhất 4/5 câu đúng ở Phần Đếm Hình (Câu 1–5).`,
+        color: `var(--primary)`
+      },
+      {
+        id: `mirror_master`,
+        title: `Bậc Thầy Gương Thần`,
+        desc: `Đạt ít nhất 4/5 câu đúng ở Phần Đối Xứng (Câu 6–10).`,
+        color: `var(--secondary)`
+      },
+      {
+        id: `persistent_star`,
+        title: `Chiến Binh Chăm Chỉ`,
+        desc: `Hoàn thành trọn vẹn cả 10/10 câu hỏi thử thách.`,
+        color: `var(--tertiary)`
+      },
+      {
+        id: `ikmc_gold`,
+        title: `Cúp Vàng IKMC Nhí`,
+        desc: `Đạt từ 8/10 điểm trở lên trong một lượt làm bài.`,
+        color: `var(--sunny)`
+      }
+    ];
+
+    let appState = {
+      answers: {},
+      soundEnabled: true,
+      bestScore: 0,
+      attempts: 1,
+      unlockedBadges: {},
+      topicFilter: `all`,
+      activeQ: `q1`
+    };
+
+    let lab2State = {
+      shape: `butterfly`,
+      axis: `vertical`,
+      folded: false
+    };
+
+    let audioCtx = null;
+
+    /* ============================================================
+       SOUND SYNTHESIS (Web Audio API — gentle kid-friendly tones)
+       ============================================================ */
+    function playTone(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = type === `correct`
+          ? [523.25, 659.25, 783.99]
+          : type === `fanfare`
+          ? [523.25, 659.25, 783.99, 1046.5]
+          : type === `click`
+          ? [600]
+          : [392.0, 329.63];
+
+        notes.forEach(function(freq, i) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type === `wrong` ? `triangle` : `sine`;
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.001, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(type === `click` ? 0.06 : 0.12, now + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + (type === `click` ? 0.09 : 0.25));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.28);
+        });
+      } catch (err) {
+        /* Audio blocked gracefully */
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      const labelEl = document.getElementById(`sound-label`);
+      if (labelEl) {
+        labelEl.textContent = appState.soundEnabled ? `Âm thanh: Bật` : `Âm thanh: Tắt`;
+      }
+      if (appState.soundEnabled) playTone(`click`);
+      saveAppState();
+    }
+
+    /* ============================================================
+       STATE PERSISTENCE VIA NOTEBOOK APP API
+       ============================================================ */
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            answers: appState.answers,
+            soundEnabled: appState.soundEnabled,
+            bestScore: appState.bestScore,
+            attempts: appState.attempts,
+            unlockedBadges: appState.unlockedBadges
+          });
+        }
+      } catch (err) {
+        /* Ignore storage error gracefully */
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (typeof saved.soundEnabled === `boolean`) appState.soundEnabled = saved.soundEnabled;
+            if (typeof saved.bestScore === `number`) appState.bestScore = saved.bestScore;
+            if (typeof saved.attempts === `number`) appState.attempts = saved.attempts;
+            if (saved.unlockedBadges && typeof saved.unlockedBadges === `object`) appState.unlockedBadges = saved.unlockedBadges;
+          }
+        }
+      } catch (err) {
+        /* Start with clean default state */
+      }
+    }
+
+    /* ============================================================
+       WARM-UP LAB 1: TRIANGLE COUNTING INTERACTION
+       ============================================================ */
+    function highlightLab1(mode, btnEl) {
+      playTone(`click`);
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.chip`).forEach(function(c) { c.classList.remove(`is-active`); });
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      const pieces = [`1`, `2`, `3`, `4`];
+      const map = {
+        all: [`1`, `2`, `3`, `4`],
+        '1': [`1`],
+        '2': [`2`],
+        '3': [`3`],
+        '4': [`4`],
+        '12': [`1`, `2`],
+        '14': [`1`, `4`],
+        '34': [`3`, `4`],
+        '1234': [`1`, `2`, `3`, `4`]
+      };
+      const activeSet = map[mode] || [`1`, `2`, `3`, `4`];
+
+      pieces.forEach(function(pid) {
+        const el = document.getElementById(`lab1-p` + pid);
+        if (!el) return;
+        el.classList.remove(`is-lit`, `is-dim`);
+        if (mode === `all`) return;
+        if (activeSet.indexOf(pid) !== -1) {
+          el.classList.add(`is-lit`);
+        } else {
+          el.classList.add(`is-dim`);
+        }
+      });
+
+      const msgs = {
+        all: `Quy tắc: 4 tam giác 1 phần + 3 tam giác 2 phần (1+2, 1+4, 3+4) + 1 tam giác 4 phần = <strong>8 tam giác</strong>!`,
+        '1': `Tam giác 1 phần: <strong>Mảnh 1</strong> (nằm ở góc dưới bên trái).`,
+        '2': `Tam giác 1 phần: <strong>Mảnh 2</strong> (nằm ở phía trên bên trái).`,
+        '3': `Tam giác 1 phần: <strong>Mảnh 3</strong> (nằm ở phía trên bên phải).`,
+        '4': `Tam giác 1 phần: <strong>Mảnh 4</strong> (nằm ở góc dưới bên phải).`,
+        '12': `Tam giác 2 phần: <strong>Mảnh 1 + Mảnh 2</strong> tạo thành nửa tam giác bên trái!`,
+        '14': `Tam giác 2 phần: <strong>Mảnh 1 + Mảnh 4</strong> tạo thành tam giác ở phía dưới!`,
+        '34': `Tam giác 2 phần: <strong>Mảnh 3 + Mảnh 4</strong> tạo thành nửa tam giác bên phải!`,
+        '1234': `Tam giác 4 phần: <strong>Cả 4 mảnh 1+2+3+4</strong> ghép thành hình tam giác lớn nhất!`
+      };
+      const fb = document.getElementById(`lab1-feedback`);
+      if (fb) fb.innerHTML = msgs[mode] || msgs.all;
+    }
+
+    /* ============================================================
+       WARM-UP LAB 2: MIRROR SYMMETRY EXPLORER
+       ============================================================ */
+    function selectLab2Shape(shape, btnEl) {
+      playTone(`click`);
+      lab2State.shape = shape;
+      lab2State.folded = false;
+      if (shape === `butterfly` || shape === `letterA` || shape === `letterF`) {
+        lab2State.axis = `vertical`;
+      }
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.chip`).forEach(function(c) { c.classList.remove(`is-active-grape`); });
+      }
+      if (btnEl) btnEl.classList.add(`is-active-grape`);
+      renderLab2();
+    }
+
+    function toggleLab2Fold() {
+      playTone(`click`);
+      lab2State.folded = !lab2State.folded;
+      renderLab2();
+    }
+
+    function toggleLab2Axis() {
+      playTone(`click`);
+      lab2State.axis = lab2State.axis === `vertical` ? `horizontal` : `vertical`;
+      lab2State.folded = false;
+      renderLab2();
+    }
+
+    function renderLab2() {
+      const stage = document.getElementById(`lab2-stage`);
+      const foldLabel = document.getElementById(`lab2-fold-label`);
+      const axisBtn = document.getElementById(`lab2-axis-btn`);
+      const fb = document.getElementById(`lab2-feedback`);
+      if (!stage) return;
+
+      const s = lab2State.shape;
+      const ax = lab2State.axis;
+      const folded = lab2State.folded;
+
+      if (foldLabel) {
+        foldLabel.textContent = folded ? `Mở hình ra lại` : `Gấp qua trục ngay!`;
+      }
+      if (axisBtn) {
+        axisBtn.textContent = ax === `vertical` ? `Đổi trục: Dọc` : `Đổi trục: Ngang`;
+      }
+
+      const isMatch = (
+        (s === `butterfly` && ax === `vertical`) ||
+        (s === `letterA` && ax === `vertical`) ||
+        (s === `letterH`) ||
+        (s === `rect`)
+      );
+
+      let shapeSvg = ``;
+      const foldClass = ax === `vertical`
+        ? (folded ? `mirror-flip-group is-folded` : `mirror-flip-group`)
+        : (folded ? `mirror-flip-horiz is-folded` : `mirror-flip-horiz`);
+
+      if (s === `butterfly`) {
+        shapeSvg = ax === `vertical`
+          ? `<g>
+               <ellipse cx="185" cy="80" rx="44" ry="34" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3" opacity="0.55"/>
+               <ellipse cx="178" cy="126" rx="30" ry="24" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="3" opacity="0.55"/>
+             </g>
+             <g class="${foldClass}" style="transform-origin: 140px 100px;">
+               <ellipse cx="95" cy="80" rx="44" ry="34" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+               <circle cx="92" cy="78" r="11" fill="var(--sunny)"/>
+               <ellipse cx="102" cy="126" rx="30" ry="24" fill="var(--sunny)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>
+             <rect x="135" y="54" width="10" height="92" rx="5" fill="var(--on-surface)"/>`
+          : `<g opacity="0.55">
+               <ellipse cx="95" cy="80" rx="44" ry="34" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3"/>
+               <ellipse cx="185" cy="80" rx="44" ry="34" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3"/>
+               <ellipse cx="102" cy="126" rx="30" ry="24" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="3"/>
+               <ellipse cx="178" cy="126" rx="30" ry="24" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>
+             <g class="${foldClass}" style="transform-origin: 140px 100px;">
+               <ellipse cx="95" cy="76" rx="44" ry="32" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+               <ellipse cx="185" cy="76" rx="44" ry="32" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>`;
+      } else if (s === `letterA`) {
+        shapeSvg = ax === `vertical`
+          ? `<g opacity="0.55">
+               <polygon points="140,30 156,30 202,165 182,165 140,60" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+               <rect x="140" y="110" width="32" height="16" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>
+             <g class="${foldClass}" style="transform-origin: 140px 100px;">
+               <polygon points="140,30 124,30 78,165 98,165 140,60" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+               <rect x="108" y="110" width="32" height="16" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>`
+          : `<g opacity="0.55">
+               <polygon points="140,30 198,165 176,165 140,76 104,165 82,165" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+               <rect x="106" y="112" width="68" height="16" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>
+             <g class="${foldClass}" style="transform-origin: 140px 100px;">
+               <polygon points="140,30 172,100 108,100" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+             </g>`;
+      } else if (s === `letterH`) {
+        shapeSvg = ax === `vertical`
+          ? `<g opacity="0.55">
+               <rect x="166" y="34" width="24" height="132" rx="6" fill="var(--grape-container)" stroke="var(--on-surface)" stroke-width="3"/>
+               <rect x="140" y="88" width="28" height="24" fill="var(--grape-container)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>
+             <g class="${foldClass}" style="transform-origin: 140px 100px;">
+               <rect x="90" y="34" width="24" height="132" rx="6" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="3"/>
+               <rect x="112" y="88" width="28" height="24" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>`
+          : `<g opacity="0.55">
+               <rect x="90" y="100" width="24" height="66" rx="4" fill="var(--grape-container)" stroke="var(--on-surface)" stroke-width="3"/>
+               <rect x="166" y="100" width="24" height="66" rx="4" fill="var(--grape-container)" stroke="var(--on-surface)" stroke-width="3"/>
+               <rect x="114" y="100" width="52" height="12" fill="var(--grape-container)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>
+             <g class="${foldClass}" style="transform-origin: 140px 100px;">
+               <rect x="90" y="34" width="24" height="66" rx="4" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="3"/>
+               <rect x="166" y="34" width="24" height="66" rx="4" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="3"/>
+               <rect x="114" y="88" width="52" height="12" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>`;
+      } else if (s === `rect`) {
+        shapeSvg = ax === `vertical`
+          ? `<rect x="140" y="50" width="90" height="100" rx="4" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="3" opacity="0.65"/>
+             <g class="${foldClass}" style="transform-origin: 140px 100px;">
+               <rect x="50" y="50" width="90" height="100" rx="4" fill="var(--sunny)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>`
+          : `<rect x="50" y="100" width="180" height="50" rx="4" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="3" opacity="0.65"/>
+             <g class="${foldClass}" style="transform-origin: 140px 100px;">
+               <rect x="50" y="50" width="180" height="50" rx="4" fill="var(--sunny)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>`;
+      } else {
+        /* letterF */
+        shapeSvg = ax === `vertical`
+          ? `<g opacity="0.45">
+               <rect x="140" y="36" width="44" height="22" rx="4" fill="var(--pink-soft)" stroke="var(--on-surface)" stroke-width="3"/>
+               <rect x="140" y="88" width="32" height="20" rx="4" fill="var(--pink-soft)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>
+             <g class="${foldClass}" style="transform-origin: 140px 100px;">
+               <rect x="104" y="36" width="24" height="128" rx="4" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+               <rect x="128" y="36" width="12" height="22" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+               <rect x="128" y="88" width="12" height="20" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>`
+          : `<g opacity="0.45">
+               <rect x="104" y="100" width="24" height="64" rx="4" fill="var(--pink-soft)" stroke="var(--on-surface)" stroke-width="3"/>
+               <rect x="128" y="100" width="44" height="10" fill="var(--pink-soft)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>
+             <g class="${foldClass}" style="transform-origin: 140px 100px;">
+               <rect x="104" y="36" width="24" height="64" rx="4" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+               <rect x="128" y="36" width="56" height="22" rx="4" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+               <rect x="128" y="88" width="44" height="12" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+             </g>`;
+      }
+
+      const axisLine = ax === `vertical`
+        ? `<line x1="140" y1="12" x2="140" y2="188" stroke="${isMatch ? `var(--positive)` : `var(--error)`}" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round"/>`
+        : `<line x1="22" y1="100" x2="258" y2="100" stroke="${isMatch ? `var(--positive)` : `var(--error)`}" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round"/>`;
+
+      stage.innerHTML = `<svg viewBox="0 0 280 200" width="270" height="193" aria-label="Mô phỏng gấp hình qua trục đối xứng">${shapeSvg}${axisLine}</svg>`;
+
+      if (fb) {
+        if (isMatch) {
+          fb.style.backgroundColor = `var(--positive-container)`;
+          fb.innerHTML = folded
+            ? `Chính xác! Hai nửa <strong>chồng khít hoàn toàn</strong>! Đây đúng là trục đối xứng.`
+            : `Hình này <strong>CÓ</strong> trục đối xứng ${ax === `vertical` ? `dọc` : `ngang`}. Bấm "Gấp qua trục ngay!" để kiểm tra nhé.`;
+        } else {
+          fb.style.backgroundColor = `var(--sunny-container)`;
+          fb.innerHTML = folded
+            ? `Ôi! Hai nửa <strong>bị lệch, không chồng khít</strong>! Đường này KHÔNG phải trục đối xứng.`
+            : `Hãy bấm "Gấp qua trục ngay!" để xem hai nửa có chồng khít theo trục ${ax === `vertical` ? `dọc` : `ngang`} không nhé.`;
+        }
+      }
+    }
+
+    /* ============================================================
+       SVG GENERATORS FOR QUESTIONS 1–10
+       ============================================================ */
+    function getQuestionSvg(q, showNumbers) {
+      if (q.id === `q1`) {
+        return `<svg viewBox="0 0 300 200" aria-label="Tam giác chia thành 3 phần chung đỉnh">
+          <polygon data-piece="1" class="svg-piece" points="150,22 30,178 110,178" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+          <polygon data-piece="2" class="svg-piece" points="150,22 110,178 190,178" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+          <polygon data-piece="3" class="svg-piece" points="150,22 190,178 270,178" fill="var(--pink-soft)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+          ${showNumbers ? `
+            <circle cx="98" cy="144" r="13" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/><text x="98" y="149" text-anchor="middle" font-weight="900" font-size="14" fill="var(--on-surface)">1</text>
+            <circle cx="150" cy="144" r="13" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/><text x="150" y="149" text-anchor="middle" font-weight="900" font-size="14" fill="var(--on-surface)">2</text>
+            <circle cx="202" cy="144" r="13" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/><text x="202" y="149" text-anchor="middle" font-weight="900" font-size="14" fill="var(--on-surface)">3</text>
+          ` : ``}
+        </svg>`;
+      }
+      if (q.id === `q2`) {
+        return `<svg viewBox="0 0 300 200" aria-label="Hình ngôi lều chia thành 4 mảnh tam giác">
+          <polygon data-piece="2" class="svg-piece" points="150,20 26,180 150,112" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+          <polygon data-piece="3" class="svg-piece" points="150,20 150,112 274,180" fill="var(--grape-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+          <polygon data-piece="1" class="svg-piece" points="26,180 150,112 150,180" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+          <polygon data-piece="4" class="svg-piece" points="150,180 150,112 274,180" fill="var(--pink-soft)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="114" cy="157" r="12" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/><text x="114" y="162" text-anchor="middle" font-weight="900" font-size="13" fill="var(--on-surface)">1</text>
+          <circle cx="105" cy="100" r="12" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/><text x="105" y="105" text-anchor="middle" font-weight="900" font-size="13" fill="var(--on-surface)">2</text>
+          <circle cx="195" cy="100" r="12" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/><text x="195" y="105" text-anchor="middle" font-weight="900" font-size="13" fill="var(--on-surface)">3</text>
+          <circle cx="186" cy="157" r="12" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/><text x="186" y="162" text-anchor="middle" font-weight="900" font-size="13" fill="var(--on-surface)">4</text>
+        </svg>`;
+      }
+      if (q.id === `q3`) {
+        return `<svg viewBox="0 0 300 200" aria-label="Kim tự tháp 3 tầng từ tam giác nhỏ">
+          <g data-piece="r1" class="svg-piece">
+            <polygon points="150,20 110,72 190,72" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+          <g data-piece="r2" class="svg-piece">
+            <polygon points="110,72 70,124 150,124" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="110,72 190,72 150,124" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="190,72 150,124 230,124" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+          <g data-piece="r3" class="svg-piece">
+            <polygon points="70,124 30,176 110,176" fill="var(--pink-soft)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="70,124 150,124 110,176" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="150,124 110,176 190,176" fill="var(--pink-soft)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="150,124 230,124 190,176" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="230,124 190,176 270,176" fill="var(--pink-soft)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+        </svg>`;
+      }
+      if (q.id === `q4`) {
+        return `<svg viewBox="0 0 300 200" aria-label="Cửa sổ 4 ô vuông 2x2">
+          <rect x="64" y="16" width="172" height="172" rx="10" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="3"/>
+          <rect data-piece="1" class="svg-piece" x="74" y="26" width="76" height="76" rx="4" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="3"/>
+          <rect data-piece="2" class="svg-piece" x="150" y="26" width="76" height="76" rx="4" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="3"/>
+          <rect data-piece="3" class="svg-piece" x="74" y="102" width="76" height="76" rx="4" fill="var(--pink-soft)" stroke="var(--on-surface)" stroke-width="3"/>
+          <rect data-piece="4" class="svg-piece" x="150" y="102" width="76" height="76" rx="4" fill="var(--grape-container)" stroke="var(--on-surface)" stroke-width="3"/>
+          ${showNumbers ? `
+            <text x="112" y="70" text-anchor="middle" font-weight="900" font-size="18" fill="var(--on-surface)">1</text>
+            <text x="188" y="70" text-anchor="middle" font-weight="900" font-size="18" fill="var(--on-surface)">2</text>
+            <text x="112" y="146" text-anchor="middle" font-weight="900" font-size="18" fill="var(--on-surface)">3</text>
+            <text x="188" y="146" text-anchor="middle" font-weight="900" font-size="18" fill="var(--on-surface)">4</text>
+          ` : ``}
+        </svg>`;
+      }
+      if (q.id === `q5`) {
+        return `<svg viewBox="0 0 300 200" aria-label="Chiếc diều hình vuông chia 4 bởi 2 đường chéo">
+          <polygon data-piece="1" class="svg-piece" points="74,24 226,24 150,100" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+          <polygon data-piece="2" class="svg-piece" points="226,24 226,176 150,100" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+          <polygon data-piece="3" class="svg-piece" points="226,176 74,176 150,100" fill="var(--pink-soft)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+          <polygon data-piece="4" class="svg-piece" points="74,176 74,24 150,100" fill="var(--grape-container)" stroke="var(--on-surface)" stroke-width="3" stroke-linejoin="round"/>
+          ${showNumbers ? `
+            <text x="150" y="58" text-anchor="middle" font-weight="900" font-size="15" fill="var(--on-surface)">1</text>
+            <text x="196" y="106" text-anchor="middle" font-weight="900" font-size="15" fill="var(--on-surface)">2</text>
+            <text x="150" y="152" text-anchor="middle" font-weight="900" font-size="15" fill="var(--on-surface)">3</text>
+            <text x="104" y="106" text-anchor="middle" font-weight="900" font-size="15" fill="var(--on-surface)">4</text>
+          ` : ``}
+        </svg>`;
+      }
+      if (q.id === `q6`) {
+        return `<svg viewBox="0 0 300 200" aria-label="Minh họa kiểm tra trục đối xứng con bướm">
+          <g opacity="0.55">
+            <ellipse cx="194" cy="82" rx="44" ry="32" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3"/>
+            <ellipse cx="186" cy="126" rx="28" ry="22" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="3"/>
+          </g>
+          <g id="q6-butterfly-fold" class="mirror-flip-group" style="transform-origin: 150px 100px;">
+            <ellipse cx="106" cy="82" rx="44" ry="32" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+            <ellipse cx="114" cy="126" rx="28" ry="22" fill="var(--sunny)" stroke="var(--on-surface)" stroke-width="3"/>
+          </g>
+          <rect x="146" y="58" width="8" height="86" rx="4" fill="var(--on-surface)"/>
+          <line x1="150" y1="20" x2="150" y2="180" stroke="var(--secondary)" stroke-width="3.5" stroke-dasharray="7 5"/>
+          <text x="150" y="194" text-anchor="middle" font-weight="700" font-size="12" fill="var(--on-surface-variant)">Hãy chọn hình A, B, C hoặc D bên cạnh</text>
+        </svg>`;
+      }
+      if (q.id === `q7`) {
+        return `<svg viewBox="0 0 300 180" aria-label="4 chữ cái in hoa F, N, M, Z">
+          <rect x="16" y="34" width="60" height="92" rx="14" fill="var(--pink-soft)" stroke="var(--on-surface)" stroke-width="3"/>
+          <text x="46" y="96" text-anchor="middle" font-weight="900" font-size="52" fill="var(--primary)">F</text>
+          <rect x="86" y="34" width="60" height="92" rx="14" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="3"/>
+          <text x="116" y="96" text-anchor="middle" font-weight="900" font-size="52" fill="var(--on-surface)">N</text>
+          <rect x="156" y="34" width="60" height="92" rx="14" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="3"/>
+          <text x="186" y="96" text-anchor="middle" font-weight="900" font-size="52" fill="var(--secondary)">M</text>
+          ${showNumbers ? `<line x1="186" y1="24" x2="186" y2="136" stroke="var(--positive)" stroke-width="4" stroke-dasharray="6 4"/>` : ``}
+          <rect x="226" y="34" width="60" height="92" rx="14" fill="var(--grape-container)" stroke="var(--on-surface)" stroke-width="3"/>
+          <text x="256" y="96" text-anchor="middle" font-weight="900" font-size="52" fill="var(--on-surface)">Z</text>
+          <text x="46" y="152" text-anchor="middle" font-weight="800" font-size="14" fill="var(--on-surface-variant)">A</text>
+          <text x="116" y="152" text-anchor="middle" font-weight="800" font-size="14" fill="var(--on-surface-variant)">B</text>
+          <text x="186" y="152" text-anchor="middle" font-weight="800" font-size="14" fill="var(--on-surface-variant)">C</text>
+          <text x="256" y="152" text-anchor="middle" font-weight="800" font-size="14" fill="var(--on-surface-variant)">D</text>
+        </svg>`;
+      }
+      if (q.id === `q8`) {
+        return `<svg viewBox="0 0 300 180" aria-label="4 chữ cái in hoa A, B, H, T">
+          <rect x="16" y="34" width="60" height="92" rx="14" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="3"/>
+          <text x="46" y="96" text-anchor="middle" font-weight="900" font-size="52" fill="var(--on-surface)">A</text>
+          <rect x="86" y="34" width="60" height="92" rx="14" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="3"/>
+          <text x="116" y="96" text-anchor="middle" font-weight="900" font-size="52" fill="var(--on-surface)">B</text>
+          <rect x="156" y="34" width="60" height="92" rx="14" fill="var(--pink-soft)" stroke="var(--on-surface)" stroke-width="3"/>
+          <text x="186" y="96" text-anchor="middle" font-weight="900" font-size="52" fill="var(--primary)">H</text>
+          <line data-piece="v" class="svg-piece" x1="186" y1="22" x2="186" y2="138" stroke="var(--positive)" stroke-width="4" stroke-dasharray="6 4" opacity="${showNumbers ? `1` : `0`}"/>
+          <line data-piece="h" class="svg-piece" x1="146" y1="80" x2="226" y2="80" stroke="var(--tertiary)" stroke-width="4" stroke-dasharray="6 4" opacity="${showNumbers ? `1` : `0`}"/>
+          <rect x="226" y="34" width="60" height="92" rx="14" fill="var(--grape-container)" stroke="var(--on-surface)" stroke-width="3"/>
+          <text x="256" y="96" text-anchor="middle" font-weight="900" font-size="52" fill="var(--secondary)">T</text>
+          <text x="46" y="152" text-anchor="middle" font-weight="800" font-size="14" fill="var(--on-surface-variant)">A</text>
+          <text x="116" y="152" text-anchor="middle" font-weight="800" font-size="14" fill="var(--on-surface-variant)">B</text>
+          <text x="186" y="152" text-anchor="middle" font-weight="800" font-size="14" fill="var(--on-surface-variant)">C</text>
+          <text x="256" y="152" text-anchor="middle" font-weight="800" font-size="14" fill="var(--on-surface-variant)">D</text>
+        </svg>`;
+      }
+      if (q.id === `q9`) {
+        return `<svg viewBox="0 0 300 180" aria-label="Tấm thiệp hình chữ nhật">
+          <rect x="50" y="42" width="200" height="96" rx="10" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="3.5"/>
+          <circle cx="96" cy="90" r="10" fill="var(--sunny)"/>
+          <circle cx="204" cy="90" r="10" fill="var(--sunny)"/>
+          <line data-piece="v" class="svg-piece" x1="150" y1="22" x2="150" y2="158" stroke="var(--positive)" stroke-width="4" stroke-dasharray="7 5" opacity="${showNumbers ? `1` : `0`}"/>
+          <line data-piece="h" class="svg-piece" x1="30" y1="90" x2="270" y2="90" stroke="var(--positive)" stroke-width="4" stroke-dasharray="7 5" opacity="${showNumbers ? `1` : `0`}"/>
+          <line data-piece="diag" class="svg-piece" x1="50" y1="42" x2="250" y2="138" stroke="var(--error)" stroke-width="4" stroke-dasharray="7 5" opacity="0"/>
+        </svg>`;
+      }
+      /* q10 */
+      return `<svg viewBox="0 0 300 190" aria-label="Hình lá cờ chữ L đặt trước gương">
+        <!-- Left original L-flag facing right -->
+        <g>
+          <rect x="48" y="40" width="22" height="106" rx="6" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+          <rect x="48" y="124" width="66" height="22" rx="6" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="3"/>
+          <polygon points="88,42 94,55 108,55 97,63 101,76 88,68 75,76 79,63 68,55 82,55" fill="var(--sunny)" stroke="var(--on-surface)" stroke-width="2"/>
+        </g>
+        <!-- Mirror axis -->
+        <line x1="150" y1="18" x2="150" y2="172" stroke="var(--tertiary)" stroke-width="4.5" stroke-dasharray="8 6"/>
+        <text x="150" y="185" text-anchor="middle" font-weight="800" font-size="13" fill="var(--secondary)">GƯƠNG THẦN</text>
+        <!-- Right placeholder or answer preview -->
+        <g id="q10-mirror-preview" opacity="${showNumbers ? `1` : `0.25`}">
+          <rect x="230" y="40" width="22" height="106" rx="6" fill="var(--positive)" stroke="var(--on-surface)" stroke-width="3"/>
+          <rect x="186" y="124" width="66" height="22" rx="6" fill="var(--positive)" stroke="var(--on-surface)" stroke-width="3"/>
+          <polygon points="212,42 218,55 232,55 221,63 225,76 212,68 199,76 203,63 192,55 206,55" fill="var(--sunny)" stroke="var(--on-surface)" stroke-width="2"/>
+        </g>
+      </svg>`;
+    }
+
+    function getMiniOptionSvg(visualKey) {
+      if (visualKey === `heart_wrong`) {
+        return `<svg viewBox="0 0 110 74" width="96" height="64" aria-hidden="true">
+          <path d="M55 62 C30 46 22 30 32 18 C40 9 52 14 55 24 C58 14 70 9 78 18 C88 30 80 46 55 62 Z" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <line x1="16" y1="36" x2="94" y2="36" stroke="var(--on-surface)" stroke-width="2.5" stroke-dasharray="5 4"/>
+        </svg>`;
+      }
+      if (visualKey === `butterfly_ok`) {
+        return `<svg viewBox="0 0 110 74" width="96" height="64" aria-hidden="true">
+          <ellipse cx="38" cy="28" rx="18" ry="13" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <ellipse cx="72" cy="28" rx="18" ry="13" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <ellipse cx="42" cy="48" rx="12" ry="9" fill="var(--sunny)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <ellipse cx="68" cy="48" rx="12" ry="9" fill="var(--sunny)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <line x1="55" y1="8" x2="55" y2="66" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="5 4"/>
+        </svg>`;
+      }
+      if (visualKey === `letterF_wrong`) {
+        return `<svg viewBox="0 0 110 74" width="96" height="64" aria-hidden="true">
+          <text x="55" y="54" text-anchor="middle" font-weight="900" font-size="44" fill="var(--secondary)">F</text>
+          <line x1="55" y1="8" x2="55" y2="66" stroke="var(--on-surface)" stroke-width="2.5" stroke-dasharray="5 4"/>
+        </svg>`;
+      }
+      if (visualKey === `skew_wrong`) {
+        return `<svg viewBox="0 0 110 74" width="96" height="64" aria-hidden="true">
+          <polygon points="24,58 48,14 90,58" fill="var(--sky-container)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+          <line x1="26" y1="22" x2="86" y2="56" stroke="var(--on-surface)" stroke-width="2.5" stroke-dasharray="5 4"/>
+        </svg>`;
+      }
+      if (visualKey === `mirror_same`) {
+        return `<svg viewBox="0 0 100 74" width="88" height="64" aria-hidden="true">
+          <rect x="26" y="12" width="12" height="50" rx="3" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="26" y="50" width="38" height="12" rx="3" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="52" cy="22" r="6" fill="var(--sunny)" stroke="var(--on-surface)" stroke-width="2"/>
+        </svg>`;
+      }
+      if (visualKey === `mirror_ok`) {
+        return `<svg viewBox="0 0 100 74" width="88" height="64" aria-hidden="true">
+          <rect x="62" y="12" width="12" height="50" rx="3" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="36" y="50" width="38" height="12" rx="3" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="48" cy="22" r="6" fill="var(--sunny)" stroke="var(--on-surface)" stroke-width="2"/>
+        </svg>`;
+      }
+      if (visualKey === `mirror_upsidedown`) {
+        return `<svg viewBox="0 0 100 74" width="88" height="64" aria-hidden="true">
+          <rect x="62" y="12" width="12" height="50" rx="3" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="36" y="12" width="38" height="12" rx="3" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="48" cy="52" r="6" fill="var(--sunny)" stroke="var(--on-surface)" stroke-width="2"/>
+        </svg>`;
+      }
+      /* mirror_rotated */
+      return `<svg viewBox="0 0 100 74" width="88" height="64" aria-hidden="true">
+        <rect x="26" y="42" width="48" height="12" rx="3" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="2"/>
+        <rect x="26" y="18" width="12" height="36" rx="3" fill="var(--sunny-container)" stroke="var(--on-surface)" stroke-width="2"/>
+        <circle cx="62" cy="28" r="6" fill="var(--sunny)" stroke="var(--on-surface)" stroke-width="2"/>
+      </svg>`;
+    }
+
+    /* ============================================================
+       QUIZ RENDERING & INTERACTION
+       ============================================================ */
+    function renderQuiz() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      let html = ``;
+      QUESTIONS.forEach(function(q) {
+        const chosen = appState.answers[q.id] || null;
+        const isAnswered = Boolean(chosen);
+        const isCorrect = chosen === q.correct;
+        const hiddenClass = (appState.topicFilter !== `all` && appState.topicFilter !== q.topic) ? ` is-hidden` : ``;
+
+        let optionsHtml = ``;
+        q.options.forEach(function(opt) {
+          let cls = `option-btn` + (opt.visual ? ` has-visual` : ``);
+          if (isAnswered) {
+            if (opt.key === q.correct) {
+              cls += ` is-correct`;
+            } else if (opt.key === chosen) {
+              cls += ` is-wrong`;
+            } else {
+              cls += ` is-dimmed`;
+            }
+          }
+          const inner = opt.visual
+            ? `${getMiniOptionSvg(opt.visual)}<span style="display:flex;align-items:center;gap:6px;"><span class="option-letter">${opt.key}</span><span>${opt.label}</span></span>`
+            : `<span class="option-letter">${opt.key}</span><span>${opt.label}</span>`;
+          optionsHtml += `<button type="button" class="${cls}" onclick="selectAnswer('${q.id}', '${opt.key}')">${inner}</button>`;
+        });
+
+        let explainChipsHtml = ``;
+        if (q.interactiveChips) {
+          explainChipsHtml = `<div class="explain-controls">`;
+          q.interactiveChips.forEach(function(ch) {
+            explainChipsHtml += `<button type="button" class="mini-chip" onclick="highlightQuestionPieces('${q.id}', '${ch.id}', this)">${ch.label}</button>`;
+          });
+          explainChipsHtml += `</div>`;
+        } else if (q.foldDemo) {
+          explainChipsHtml = `<div class="explain-controls">
+            <button type="button" class="mini-chip" onclick="triggerFoldDemo('${q.id}', this)">Thử gấp / lật minh họa</button>
+          </div>`;
+        }
+
+        const statusBadge = !isAnswered
+          ? `<span class="badge badge-sky">Chưa trả lời</span>`
+          : isCorrect
+          ? `<span class="badge badge-positive">Đúng rồi! +1 sao</span>`
+          : `<span class="badge">Chưa đúng · Đáp án ${q.correct}</span>`;
+
+        html += `
+          <article id="card-${q.id}" class="q-card${hiddenClass}">
+            <div class="q-header">
+              <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+                <span class="badge badge-grape">Câu ${q.num} / 10</span>
+                <span class="kicker">${q.topicLabel}</span>
+              </div>
+              ${statusBadge}
+            </div>
+            <div class="q-body">
+              <div id="fig-${q.id}" class="q-figure-box">
+                ${getQuestionSvg(q, isAnswered)}
+              </div>
+              <div class="q-prompt-col">
+                <div class="q-text">${q.prompt}</div>
+                <div class="options-grid">${optionsHtml}</div>
+              </div>
+            </div>
+            <div class="explain-box ${isAnswered ? `is-visible ${isCorrect ? `is-win` : `is-retry`}` : ``}">
+              <div class="explain-title">
+                <span>${isCorrect ? `Hoan hô Bảo An! Giải thích nhanh:` : `Bé xem gợi ý trực quan nhé:`}</span>
+              </div>
+              <p>${q.explainSummary}</p>
+              ${explainChipsHtml}
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      renderNavDots();
+      updateAllSummaries();
+    }
+
+    function selectAnswer(qId, optKey) {
+      const q = QUESTIONS.find(function(item) { return item.id === qId; });
+      if (!q) return;
+      appState.answers[qId] = optKey;
+      appState.activeQ = qId;
+
+      const isCorrect = optKey === q.correct;
+      playTone(isCorrect ? `correct` : `wrong`);
+
+      const speech = document.getElementById(`mascot-speech`);
+      if (speech) {
+        speech.textContent = isCorrect
+          ? `Tuyệt vời Bảo An ơi! Câu ${q.num} đúng rồi nè!`
+          : `Không sao đâu Bảo An, xem hình gợi ý ở câu ${q.num} rồi mình thử tiếp nhé!`;
+      }
+
+      renderQuiz();
+
+      const answeredCount = Object.keys(appState.answers).length;
+      const totalCorrect = computeCorrectCount();
+      if (answeredCount === QUESTIONS.length && totalCorrect >= 8) {
+        playTone(`fanfare`);
+      }
+
+      saveAppState();
+    }
+
+    function highlightQuestionPieces(qId, chipId, btnEl) {
+      playTone(`click`);
+      const q = QUESTIONS.find(function(item) { return item.id === qId; });
+      if (!q || !q.interactiveChips) return;
+      const chip = q.interactiveChips.find(function(c) { return c.id === chipId; });
+      if (!chip) return;
+
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.mini-chip`).forEach(function(b) { b.classList.remove(`is-active`); });
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      const fig = document.getElementById(`fig-` + qId);
+      if (!fig) return;
+
+      const allPieces = fig.querySelectorAll(`.svg-piece`);
+      allPieces.forEach(function(el) {
+        const pid = el.getAttribute(`data-piece`);
+        el.classList.remove(`is-lit`, `is-dim`);
+        if (q.id === `q8` || q.id === `q9`) {
+          el.style.opacity = chip.pieces.indexOf(pid) !== -1 ? `1` : `0.15`;
+        } else {
+          if (chip.pieces.indexOf(pid) !== -1) {
+            el.classList.add(`is-lit`);
+          } else {
+            el.classList.add(`is-dim`);
+          }
+        }
+      });
+    }
+
+    function triggerFoldDemo(qId, btnEl) {
+      playTone(`click`);
+      if (qId === `q6`) {
+        const wing = document.getElementById(`q6-butterfly-fold`);
+        if (wing) wing.classList.toggle(`is-folded`);
+        if (btnEl) {
+          btnEl.classList.toggle(`is-active`);
+          btnEl.textContent = wing && wing.classList.contains(`is-folded`) ? `Mở cánh bướm ra` : `Gấp cánh bướm lại!`;
+        }
+      } else if (qId === `q7`) {
+        const fig = document.getElementById(`fig-q7`);
+        if (fig) {
+          fig.innerHTML = `<svg viewBox="0 0 300 180" aria-label="Chữ M có trục đối xứng dọc">
+            <rect x="95" y="24" width="110" height="120" rx="18" fill="var(--positive-container)" stroke="var(--positive)" stroke-width="3"/>
+            <text x="150" y="106" text-anchor="middle" font-weight="900" font-size="76" fill="var(--on-surface)">M</text>
+            <line x1="150" y1="14" x2="150" y2="156" stroke="var(--primary)" stroke-width="4" stroke-dasharray="7 5"/>
+            <text x="150" y="172" text-anchor="middle" font-weight="800" font-size="13" fill="var(--positive)">Hai nửa chữ M chồng khít lên nhau!</text>
+          </svg>`;
+        }
+      } else if (qId === `q10`) {
+        const preview = document.getElementById(`q10-mirror-preview`);
+        if (preview) {
+          const isShown = preview.getAttribute(`opacity`) === `1`;
+          preview.setAttribute(`opacity`, isShown ? `0.25` : `1`);
+        }
+      }
+    }
+
+    function setTopicFilter(topic, btnEl) {
+      playTone(`click`);
+      appState.topicFilter = topic;
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.seg-btn`).forEach(function(b) { b.classList.remove(`is-active`); });
+      }
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderQuiz();
+    }
+
+    function renderNavDots() {
+      const nav = document.getElementById(`q-dots-nav`);
+      if (!nav) return;
+      let html = ``;
+      QUESTIONS.forEach(function(q) {
+        const chosen = appState.answers[q.id];
+        let cls = `q-dot`;
+        if (q.id === appState.activeQ) cls += ` is-current`;
+        if (chosen) cls += (chosen === q.correct ? ` is-correct` : ` is-wrong`);
+        html += `<button type="button" class="${cls}" onclick="jumpToQuestion('${q.id}')" aria-label="Câu ${q.num}">${q.num}</button>`;
+      });
+      nav.innerHTML = html;
+    }
+
+    function jumpToQuestion(qId) {
+      playTone(`click`);
+      appState.activeQ = qId;
+      const card = document.getElementById(`card-` + qId);
+      if (card && card.classList.contains(`is-hidden`)) {
+        appState.topicFilter = `all`;
+        const seg = document.querySelector(`.segmented .seg-btn`);
+        if (seg) {
+          document.querySelectorAll(`.segmented .seg-btn`).forEach(function(b) { b.classList.remove(`is-active`); });
+          seg.classList.add(`is-active`);
+        }
+        renderQuiz();
+      } else {
+        renderNavDots();
+      }
+      const target = document.getElementById(`card-` + qId);
+      if (target) target.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+
+    function retryWrongQuestions() {
+      playTone(`click`);
+      let removed = 0;
+      QUESTIONS.forEach(function(q) {
+        const chosen = appState.answers[q.id];
+        if (chosen && chosen !== q.correct) {
+          delete appState.answers[q.id];
+          removed += 1;
+        }
+      });
+      if (removed > 0) {
+        appState.attempts += 1;
+        const speech = document.getElementById(`mascot-speech`);
+        if (speech) speech.textContent = `Cố lên Bảo An! Bé làm lại ${removed} câu chưa đúng nhé!`;
+        renderQuiz();
+        saveAppState();
+      }
+    }
+
+    function resetAllQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Bấm lần nữa để làm lại`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (span) span.textContent = `Làm lại toàn bộ`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Làm lại toàn bộ`;
+      }
+      playTone(`click`);
+      appState.answers = {};
+      appState.attempts += 1;
+      appState.activeQ = `q1`;
+      const speech = document.getElementById(`mascot-speech`);
+      if (speech) speech.textContent = `Lượt mới bắt đầu! Chúc Bảo An đạt 10/10 sao nhé!`;
+      renderQuiz();
+      saveAppState();
+    }
+
+    /* ============================================================
+       SCORING, BADGES & EMAIL REPORT GENERATION
+       ============================================================ */
+    function computeCorrectCount() {
+      let score = 0;
+      QUESTIONS.forEach(function(q) {
+        if (appState.answers[q.id] === q.correct) score += 1;
+      });
+      return score;
+    }
+
+    function computeTopicScores() {
+      let countingCorrect = 0;
+      let symmetryCorrect = 0;
+      let wrongCount = 0;
+      QUESTIONS.forEach(function(q) {
+        const chosen = appState.answers[q.id];
+        if (!chosen) return;
+        if (chosen === q.correct) {
+          if (q.topic === `counting`) countingCorrect += 1;
+          else symmetryCorrect += 1;
+        } else {
+          wrongCount += 1;
+        }
+      });
+      return { countingCorrect, symmetryCorrect, wrongCount };
+    }
+
+    function updateAllSummaries() {
+      const answeredCount = Object.keys(appState.answers).length;
+      const score = computeCorrectCount();
+      const { countingCorrect, symmetryCorrect, wrongCount } = computeTopicScores();
+
+      if (score > appState.bestScore) {
+        appState.bestScore = score;
+      }
+
+      /* Evaluate badges */
+      if (countingCorrect >= 4) appState.unlockedBadges.triangle_detective = true;
+      if (symmetryCorrect >= 4) appState.unlockedBadges.mirror_master = true;
+      if (answeredCount === QUESTIONS.length) appState.unlockedBadges.persistent_star = true;
+      if (score >= 8) appState.unlockedBadges.ikmc_gold = true;
+
+      const badgeCount = BADGES.filter(function(b) { return Boolean(appState.unlockedBadges[b.id]); }).length;
+
+      /* Update top stat cards */
+      const scoreEl = document.getElementById(`stat-score`);
+      const starsTextEl = document.getElementById(`stat-stars-text`);
+      const progTextEl = document.getElementById(`stat-progress-text`);
+      const progBarEl = document.getElementById(`stat-progress-bar`);
+      const badgesEl = document.getElementById(`stat-badges`);
+      const bestEl = document.getElementById(`stat-best`);
+      const attemptsEl = document.getElementById(`stat-attempts`);
+      const retryWrongBtn = document.getElementById(`retry-wrong-btn`);
+      const celebBanner = document.getElementById(`celebration-banner`);
+      const celebTitle = document.getElementById(`celebration-title`);
+      const badgesSummaryPill = document.getElementById(`badges-summary-pill`);
+
+      if (scoreEl) scoreEl.textContent = `${score} / ${QUESTIONS.length}`;
+      if (starsTextEl) {
+        starsTextEl.textContent = answeredCount === 0
+          ? `Hãy thử sức nào!`
+          : score >= 8
+          ? `Xuất sắc! ${score} ngôi sao`
+          : `Đang tiến bộ! ${score} sao`;
+      }
+      if (progTextEl) progTextEl.textContent = `${answeredCount} / ${QUESTIONS.length} câu`;
+      if (progBarEl) progBarEl.style.width = `${Math.round((answeredCount / QUESTIONS.length) * 100)}%`;
+      if (badgesEl) badgesEl.textContent = `${badgeCount} / ${BADGES.length}`;
+      if (bestEl) bestEl.textContent = `${appState.bestScore} / ${QUESTIONS.length}`;
+      if (attemptsEl) attemptsEl.textContent = `Lần làm: ${appState.attempts}`;
+      if (retryWrongBtn) retryWrongBtn.disabled = wrongCount === 0;
+      if (badgesSummaryPill) badgesSummaryPill.textContent = `Mở khóa: ${badgeCount} / ${BADGES.length} huy hiệu`;
+
+      if (celebBanner) {
+        if (answeredCount === QUESTIONS.length) {
+          celebBanner.classList.add(`is-visible`);
+          if (celebTitle) {
+            celebTitle.textContent = score >= 8
+              ? `Xuất sắc quá Bảo An ơi! Bé đạt ${score}/10 điểm và mở khóa ${badgeCount}/4 huy hiệu!`
+              : `Hoàn thành rồi Bảo An ơi! Bé đạt ${score}/10 điểm — có thể thử "Làm lại câu sai" để đạt 10/10 nhé!`;
+          }
+        } else {
+          celebBanner.classList.remove(`is-visible`);
+        }
+      }
+
+      renderBadges();
+      updateEmailReport(score, answeredCount, countingCorrect, symmetryCorrect, badgeCount);
+    }
+
+    function renderBadges() {
+      const grid = document.getElementById(`badges-grid`);
+      if (!grid) return;
+      let html = ``;
+      BADGES.forEach(function(b) {
+        const unlocked = Boolean(appState.unlockedBadges[b.id]);
+        html += `
+          <article class="badge-card${unlocked ? ` is-unlocked` : ``}">
+            <div class="badge-icon-wrap">
+              ${getBadgeSvg(b.id, unlocked)}
+            </div>
+            <span class="badge ${unlocked ? `badge-positive` : `badge-grape`}">
+              ${unlocked ? `Đã mở khóa` : `Chưa mở khóa`}
+            </span>
+            <h3 class="subhead">${b.title}</h3>
+            <p style="font-size:0.9rem; color: var(--on-surface-variant);">${b.desc}</p>
+          </article>
+        `;
+      });
+      grid.innerHTML = html;
+    }
+
+    function getBadgeSvg(badgeId, unlocked) {
+      if (badgeId === `triangle_detective`) {
+        return `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+          <polygon points="24,6 42,40 6,40" fill="${unlocked ? `var(--primary)` : `var(--data-context)`}" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="24" cy="28" r="5" fill="var(--sunny)"/>
+        </svg>`;
+      }
+      if (badgeId === `mirror_master`) {
+        return `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+          <ellipse cx="15" cy="24" rx="9" ry="12" fill="${unlocked ? `var(--secondary)` : `var(--data-context)`}" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <ellipse cx="33" cy="24" rx="9" ry="12" fill="${unlocked ? `var(--primary-container)` : `var(--data-context)`}" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <line x1="24" y1="6" x2="24" y2="42" stroke="var(--on-surface)" stroke-width="2.5" stroke-dasharray="4 3"/>
+        </svg>`;
+      }
+      if (badgeId === `persistent_star`) {
+        return `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+          <circle cx="24" cy="24" r="18" fill="${unlocked ? `var(--tertiary)` : `var(--data-context)`}" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <path d="M16 24 L22 30 L34 18" fill="none" stroke="var(--surface-container-low)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+        <polygon points="24,5 29,17 42,18 32,27 35,40 24,33 13,40 16,27 6,18 19,17" fill="${unlocked ? `var(--sunny)` : `var(--data-context)`}" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>`;
+    }
+
+    function buildReportBodyText(score, answeredCount, countingCorrect, symmetryCorrect) {
+      const earnedNames = BADGES
+        .filter(function(b) { return Boolean(appState.unlockedBadges[b.id]); })
+        .map(function(b) { return b.title; });
+
+      const lines = [
+        `PHIẾU KẾT QUẢ HỌC TOÁN IKMC LỚP 1`,
+        `Học sinh: ${STUDENT_NAME}`,
+        `Chủ đề: Đếm hình logic (Bài 8) & Trục đối xứng (Bài 5)`,
+        `----------------------------------------`,
+        `Tổng điểm: ${score} / ${QUESTIONS.length} câu đúng (Đã làm: ${answeredCount}/${QUESTIONS.length})`,
+        `- Phần 1 (Đếm hình logic): ${countingCorrect} / 5 câu đúng`,
+        `- Phần 2 (Trục đối xứng & Gương): ${symmetryCorrect} / 5 câu đúng`,
+        `- Kỷ lục cao nhất: ${appState.bestScore} / ${QUESTIONS.length}`,
+        `- Huy hiệu đạt được: ${earnedNames.length ? earnedNames.join(`, `) : `Chưa mở khóa`}`,
+        `----------------------------------------`,
+        `Chi tiết từng câu:`
+      ];
+
+      QUESTIONS.forEach(function(q) {
+        const chosen = appState.answers[q.id];
+        const status = !chosen
+          ? `Chưa làm`
+          : chosen === q.correct
+          ? `ĐÚNG (Chọn ${chosen})`
+          : `CHƯA ĐÚNG (Chọn ${chosen}, Đáp án đúng: ${q.correct})`;
+        lines.push(`Câu ${q.num} (${q.topicLabel}): ${status}`);
+      });
+
+      return lines.join(`\n`);
+    }
+
+    function updateEmailReport(score, answeredCount, countingCorrect, symmetryCorrect, badgeCount) {
+      const previewEl = document.getElementById(`report-preview`);
+      const mailtoLink = document.getElementById(`email-report-link`);
+      const bodyText = buildReportBodyText(score, answeredCount, countingCorrect, symmetryCorrect);
+
+      if (previewEl) previewEl.textContent = bodyText;
+      if (mailtoLink) {
+        const subject = encodeURIComponent(`[IKMC Lớp 1] Kết quả Toán của bé Ngô Bảo An - ${score}/10 điểm (${badgeCount} huy hiệu)`);
+        const body = encodeURIComponent(bodyText);
+        mailtoLink.setAttribute(`href`, `mailto:${PARENT_EMAIL}?subject=${subject}&body=${body}`);
+      }
+    }
+
+    async function copyReportText() {
+      playTone(`click`);
+      const previewEl = document.getElementById(`report-preview`);
+      const statusEl = document.getElementById(`report-status`);
+      const text = previewEl ? previewEl.textContent : ``;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement(`textarea`);
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand(`copy`);
+          document.body.removeChild(ta);
+        }
+        if (statusEl) {
+          statusEl.className = `inline-status`;
+          statusEl.textContent = `Đã sao chép phiếu điểm của Bảo An! Bố mẹ có thể dán vào email gửi ${PARENT_EMAIL}.`;
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.className = `inline-status is-warn`;
+          statusEl.textContent = `Không thể tự sao chép trong trình duyệt này — bố mẹ hãy chọn khung xem trước bên phải để sao chép nhé.`;
+        }
+      }
+    }
+
+    function downloadReportFile() {
+      playTone(`click`);
+      const previewEl = document.getElementById(`report-preview`);
+      const statusEl = document.getElementById(`report-status`);
+      const content = previewEl ? previewEl.textContent : ``;
+      const filename = `ket-qua-toan-ngo-bao-an.txt`;
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: content,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: filename
+          });
+        } else {
+          const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement(`a`);
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+        if (statusEl) {
+          statusEl.className = `inline-status`;
+          statusEl.textContent = `Đã tải xuống tệp ${filename}!`;
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.className = `inline-status is-warn`;
+          statusEl.textContent = `Trình duyệt không hỗ trợ tải tệp trực tiếp — hãy dùng nút Sao chép phiếu điểm.`;
+        }
+      }
+    }
+
+    function scrollToSection(id) {
+      playTone(`click`);
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    /* ============================================================
+       APP INITIALIZATION
+       ============================================================ */
+    async function initApp() {
+      await loadAppState();
+
+      const soundLabel = document.getElementById(`sound-label`);
+      if (soundLabel) {
+        soundLabel.textContent = appState.soundEnabled ? `Âm thanh: Bật` : `Âm thanh: Tắt`;
+      }
+
+      renderLab2();
+      renderQuiz();
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
